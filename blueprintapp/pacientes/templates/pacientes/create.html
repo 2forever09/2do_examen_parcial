@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="mb-4 text-success">
+        Crear Paciente
+    </h1>
+
+    <form action="{{ url_for('bp_pacientes.create') }}" method="POST" class="w-50">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre:</label>
+            <input 
+                type="text" 
+                name="nombre" 
+                class="form-control"
+                placeholder="Nombre" 
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono:</label>
+            <input 
+                type="text" 
+                name="telefono" 
+                class="form-control"
+                placeholder="Teléfono" 
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Enviar
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

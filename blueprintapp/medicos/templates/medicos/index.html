@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4 text-success">Médicos</h2>
+
+    <a class="btn btn-success mb-3" href="{{ url_for('bp_medicos.create') }}">
+        Nuevo Médico
+    </a>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover shadow-sm">
+
+            <thead class="table-success">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for m in medicos %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.nombre }}</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" href="{{ url_for('bp_medicos.edit', id=m.id) }}">
+                            Editar
+                        </a>
+                        <a class="btn btn-danger btn-sm" href="{{ url_for('bp_medicos.delete', id=m.id) }}">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

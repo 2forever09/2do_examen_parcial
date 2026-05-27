@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="mb-4 text-success">
+        Lista de Citas
+    </h1>
+
+    <a 
+        href="{{ url_for('bp_citas.create') }}"
+        class="btn btn-success mb-3"
+    >
+        Nueva Cita
+    </a>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover shadow-sm">
+
+            <thead class="table-success">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Médico</th>
+                    <th>Paciente</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in citas %}
+
+                <tr>
+
+                    <td>{{ item.id }}</td>
+
+                    <td>{{ item.fecha.strftime('%Y-%m-%d') }}</td>
+
+                    <td>{{ item.hora.strftime('%H:%M') }}</td>
+
+                    <td>{{ item.medico.nombre }}</td>
+                    <td>{{ item.paciente.nombre }}</td>
+
+                    <td>
+
+                        <a 
+                            href="{{ url_for('bp_citas.edit', id=item.id) }}"
+                            class="btn btn-warning btn-sm"
+                        >
+                            Editar
+                        </a>
+
+                        <a 
+                            href="{{ url_for('bp_citas.delete', id=item.id) }}"
+                            class="btn btn-danger btn-sm"
+                        >
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        No hay citas registradas
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

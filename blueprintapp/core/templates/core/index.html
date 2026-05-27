@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-success fs-1">
+            Menu Principal
+        </h1>
+        <p class="text-muted fs-5">Gestión de citas médicas</p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="list-group shadow-sm fs-5">
+
+                <a href="{{ url_for('bp_medicos.index') }}" class="list-group-item list-group-item-action text-success fw-semibold">
+                    👨‍⚕️ Médicos
+                </a>
+
+                <a href="{{ url_for('bp_pacientes.index') }}" class="list-group-item list-group-item-action text-success fw-semibold">
+                    🧑‍🤝‍🧑 Pacientes
+                </a>
+
+                <a href="{{ url_for('bp_citas.index') }}" class="list-group-item list-group-item-action text-success fw-semibold">
+                    📅 Citas
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
